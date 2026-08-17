@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-manrope: "Manrope", sans-serif;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  background-color: #0d0d0d;
+}
+
+body {
+  background-color: #f5f5f2;
+  color: #0d0d0d;
+  font-family: var(--font-manrope);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-playfair);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-cinzel);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.gold-rule {
+  height: 1px;
+  width: 44px;
+  background-color: #c8a96b;
+  transform-origin: left;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: #c8a96b;
+  color: #0d0d0d;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c8a96b;
+  outline-offset: 3px;
+}
+
+/* Corner-bracket signature frame used on placeholder & feature imagery */
+.corner-frame {
+  position: relative;
+}
+.corner-frame::before,
+.corner-frame::after,
+.corner-frame > .cf-tr,
+.corner-frame > .cf-bl {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #c8a96b;
+  z-index: 10;
+  pointer-events: none;
+}
+.corner-frame::before {
+  top: 12px;
+  left: 12px;
+  border-top: 1.5px solid #c8a96b;
+  border-left: 1.5px solid #c8a96b;
+}
+.corner-frame::after {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 1.5px solid #c8a96b;
+  border-right: 1.5px solid #c8a96b;
+}
+.corner-frame > .cf-tr {
+  top: 12px;
+  right: 12px;
+  border-top: 1.5px solid #c8a96b;
+  border-right: 1.5px solid #c8a96b;
+}
+.corner-frame > .cf-bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1.5px solid #c8a96b;
+  border-left: 1.5px solid #c8a96b;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
